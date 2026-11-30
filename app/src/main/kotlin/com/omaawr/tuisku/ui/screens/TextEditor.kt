@@ -75,6 +75,7 @@ fun TextEditor(
     val textFieldState = rememberTextFieldState()
     val shareFile = remember { mutableStateOf(false) }
     val saved = remember { mutableStateOf(false) }
+    val lastSaved = remember { mutableStateOf("") }
 
     if (shareFile.value) {
         ShareFile(textFieldState.text.toString())
@@ -85,6 +86,7 @@ fun TextEditor(
     when {
         decryptedData.value !== null -> {
             LaunchedEffect(Unit) {
+                lastSaved.value = decryptedData.value!!
                 textFieldState.setTextAndPlaceCursorAtEnd(decryptedData.value!!)
             }
 
@@ -99,12 +101,21 @@ fun TextEditor(
 
     if (useAutoSave.value) {
         LaunchedEffect(key1 = textFieldState.text) {
+            val text = textFieldState.text.toString()
+
+            // opening a note fills the field, which shouldn't count as an edit
+            if (text == lastSaved.value) {
+                saved.value = true
+                return@LaunchedEffect
+            }
+
             if (saved.value) saved.value = false
 
             delay(800L.milliseconds)
-            viewModel.encrypt(textFieldState.text.toString(), path)
+            viewModel.encrypt(text, path)
             if (notesWidgetsListIsNotEmpty) AppWidget().updateAll(ctx)
 
+            lastSaved.value = text
             saved.value = true
         }
     }
