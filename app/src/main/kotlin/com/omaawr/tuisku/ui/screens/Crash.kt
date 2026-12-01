@@ -22,17 +22,19 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.nativeClipboardManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.omaawr.tuisku.R
+import kotlinx.coroutines.launch
 
 /**
  * Crash screen to be used with CrashActivity
@@ -59,7 +61,8 @@ private fun Content(
     modifier: Modifier,
     exception: String
 ) {
-    val clipboard = LocalClipboard.current.nativeClipboardManager
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
     val res = LocalResources.current
 
@@ -85,7 +88,10 @@ private fun Content(
                 color = MaterialTheme.colorScheme.surfaceContainer,
                 onClick = {
                     val clipData = ClipData.newPlainText(res.getString(R.string.tuisku_crash_log), exception)
-                    clipboard.setPrimaryClip(clipData)
+
+                    scope.launch {
+                        clipboard.setClipEntry(ClipEntry(clipData))
+                    }
 
                     Toast.makeText(ctx, res.getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show()
                 }

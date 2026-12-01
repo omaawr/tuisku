@@ -78,7 +78,6 @@ import kotlin.io.path.readAttributes
  * @param onTextEditor - Upon navigation to the text editor page.. usually having bytes and the file path passed, of course
  * @param onSettings - Upon navigation to settings
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Home(
     modifier: Modifier = Modifier,

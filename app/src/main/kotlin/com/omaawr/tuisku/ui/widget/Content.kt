@@ -1,6 +1,5 @@
 package com.omaawr.tuisku.ui.widget
 
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,7 +32,6 @@ import org.koin.compose.koinInject
  *
  * @since 1.4.1
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun Widget() {
     val widgetManager = koinInject<WidgetManager>()

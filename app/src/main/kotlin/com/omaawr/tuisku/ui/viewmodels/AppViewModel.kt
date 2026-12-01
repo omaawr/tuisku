@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.omaawr.tuisku.domain.manager.EncryptionManager
 import com.omaawr.tuisku.domain.repo.SettingsRepository
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -28,7 +27,6 @@ class AppViewModel(
         collectState()
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun collectState() {
         viewModelScope.launch {
             settings.password().collect { value ->

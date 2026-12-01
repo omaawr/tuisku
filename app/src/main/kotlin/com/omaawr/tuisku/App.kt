@@ -6,10 +6,10 @@
 
 package com.omaawr.tuisku
 
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,7 +35,6 @@ import com.omaawr.tuisku.ui.screens.Settings
 import com.omaawr.tuisku.ui.screens.TextEditor
 import com.omaawr.tuisku.ui.viewmodels.AppViewModel
 import com.omaawr.tuisku.ui.viewmodels.State
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import org.koin.androidx.compose.koinViewModel
 import java.io.File
@@ -43,7 +42,6 @@ import java.io.File
 /**
  * App entry point (obviously)
  */
-@OptIn(ExperimentalCoroutinesApi::class)
 @Composable
 fun App() {
     val ctx = LocalContext.current

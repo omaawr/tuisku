@@ -22,7 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -61,7 +60,6 @@ import org.koin.androidx.compose.koinViewModel
  *
  * @param onBack - Upon navigating back to the home page
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Settings(
     onBack: () -> Unit,
