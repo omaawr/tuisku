@@ -56,7 +56,6 @@ import kotlin.time.Duration.Companion.milliseconds
  * @param path - File path used to read decrypted content
  * @param onBack - Upon navigating back (obviously)
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TextEditor(
     modifier: Modifier = Modifier,
@@ -66,17 +65,17 @@ fun TextEditor(
     val viewModel: TextEditorViewModel = koinViewModel()
     val uiState = viewModel.uiState
     val bytes = File(path).readBytes()
+
     val decryptedData = viewModel.decrypt(bytes).collectAsStateWithLifecycle(initialValue = null)
     val useAutoSave = viewModel.useAutoSave.collectAsStateWithLifecycle(initialValue = false)
     val notesWidgetsListIsNotEmpty = viewModel.notesWidgetsList.collectAsStateWithLifecycle(initialValue = emptyList()).value.isNotEmpty()
+
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-
     val textFieldState = rememberTextFieldState()
+
     val shareFile = remember { mutableStateOf(false) }
     val saved = remember { mutableStateOf(false) }
-    val lastSaved = remember { mutableStateOf("") }
-
     if (shareFile.value) {
         ShareFile(textFieldState.text.toString())
 
@@ -86,7 +85,6 @@ fun TextEditor(
     when {
         decryptedData.value !== null -> {
             LaunchedEffect(Unit) {
-                lastSaved.value = decryptedData.value!!
                 textFieldState.setTextAndPlaceCursorAtEnd(decryptedData.value!!)
             }
 
@@ -104,18 +102,16 @@ fun TextEditor(
             val text = textFieldState.text.toString()
 
             // opening a note fills the field, which shouldn't count as an edit
-            if (text == lastSaved.value) {
+            if (text == decryptedData.value) {
                 saved.value = true
                 return@LaunchedEffect
             }
-
             if (saved.value) saved.value = false
 
             delay(800L.milliseconds)
             viewModel.encrypt(text, path)
             if (notesWidgetsListIsNotEmpty) AppWidget().updateAll(ctx)
 
-            lastSaved.value = text
             saved.value = true
         }
     }
