@@ -6,6 +6,12 @@
 
 package com.omaawr.tuisku
 
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -125,6 +131,9 @@ fun App() {
         else -> {}
     }
 
+    val enterTransition = fadeIn(animationSpec = tween(durationMillis = 450)) + slideInHorizontally(animationSpec = tween(durationMillis = 450))
+    val exitTransition = fadeOut(animationSpec = tween(durationMillis = 350)) + slideOutHorizontally(animationSpec = tween(durationMillis = 350))
+
     NavDisplay(
         backStack = backStack,
         entryProvider = entryProvider,
@@ -135,6 +144,9 @@ fun App() {
 
             // used to destory page's viewmodels on their exit
             rememberViewModelStoreNavEntryDecorator()
-        )
+        ),
+        transitionSpec = {
+            enterTransition togetherWith exitTransition
+        }
     )
 }
