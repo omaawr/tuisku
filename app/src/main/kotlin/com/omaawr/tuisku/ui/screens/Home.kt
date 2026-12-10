@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -373,8 +374,9 @@ private fun Content(
                 ) { file ->
                     val timestamp = Instant.ofEpochMilli(file.lastModified())
                     val unFormattedDate = LocalDateTime.ofInstant(timestamp, ZoneId.systemDefault())
-                    val date = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss").format(unFormattedDate)
-
+                    val locale = LocalLocale.current.platformLocale
+                    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dd/MM/yyyy HH:mm:ss")
+                    val date = DateTimeFormatter.ofPattern(pattern).format(unFormattedDate)
                     val decodedFilename = if (showNotesNames.value) {
                         produceState(initialValue = "", key1 = file.nameWithoutExtension) {
                             value = try {
