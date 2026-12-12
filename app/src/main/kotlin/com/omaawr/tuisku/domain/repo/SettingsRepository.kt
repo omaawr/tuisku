@@ -22,6 +22,7 @@ class SettingsRepository(
 
     val useBiometrics = preference(Settings::useBiometrics)
     val firstLaunch = preference(Settings::firstLaunch)
+
     // this isn't really used anymore, this was kind of back when i was a bit dumb at security (tuisku was my first actual
     // android app after all)
     val ivKey = preference(Settings::viKey)

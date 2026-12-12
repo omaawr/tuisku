@@ -189,7 +189,11 @@ fun RenameFileDialog(
                                 encryptionManager.renameFile("${textFieldState.text}", file)
                                 onDismissRequest()
 
-                                Toast.makeText(ctx, R.string.note_renamed_successfully, Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    ctx,
+                                    R.string.note_renamed_successfully,
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         }
                     }

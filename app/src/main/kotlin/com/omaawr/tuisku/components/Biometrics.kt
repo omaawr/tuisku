@@ -76,5 +76,6 @@ fun biometricCallback(
  * @since 1.3.1
  */
 fun checkBiometrics(context: Context): Boolean {
-    return BiometricManager.from(context).canAuthenticate(BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
+    return BiometricManager.from(context)
+        .canAuthenticate(BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
 }

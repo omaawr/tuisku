@@ -129,8 +129,14 @@ fun App() {
         else -> {}
     }
 
-    val enterTransition = fadeIn(animationSpec = tween(durationMillis = 450)) + slideInHorizontally(animationSpec = tween(durationMillis = 450))
-    val exitTransition = fadeOut(animationSpec = tween(durationMillis = 350)) + slideOutHorizontally(animationSpec = tween(durationMillis = 350))
+    val enterTransition = fadeIn(animationSpec = tween(durationMillis = 450)) + slideInHorizontally(
+        animationSpec = tween(durationMillis = 450)
+    )
+
+    val exitTransition =
+        fadeOut(animationSpec = tween(durationMillis = 350)) + slideOutHorizontally(
+            animationSpec = tween(durationMillis = 350)
+        )
 
     NavDisplay(
         backStack = backStack,

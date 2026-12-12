@@ -6,6 +6,7 @@
 
 package com.omaawr.tuisku.ui.screens
 
+import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
@@ -223,6 +224,7 @@ private fun Content(
 ) {
     val ctx = LocalContext.current
     val resc = LocalResources.current
+    val locale = LocalLocale.current.platformLocale
     val scope = rememberCoroutineScope()
 
     val files = ctx.filesDir.listFiles()!!.filter { it.name.contains(".encrypted-note") }
@@ -326,12 +328,20 @@ private fun Content(
                         localNotesList += selectedFile.path!!
                         onUseNoteOnWidget(localNotesList)
 
-                        Toast.makeText(ctx, resc.getString(R.string.added_note_to_widgets), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            ctx,
+                            resc.getString(R.string.added_note_to_widgets),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } else {
                         localNotesList -= selectedFile.path!!
                         onUseNoteOnWidget(localNotesList)
 
-                        Toast.makeText(ctx, resc.getString(R.string.removed_note_from_widgets), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            ctx,
+                            resc.getString(R.string.removed_note_from_widgets),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
 
                     scope.launch {
@@ -374,9 +384,9 @@ private fun Content(
                 ) { file ->
                     val timestamp = Instant.ofEpochMilli(file.lastModified())
                     val unFormattedDate = LocalDateTime.ofInstant(timestamp, ZoneId.systemDefault())
-                    val locale = LocalLocale.current.platformLocale
-                    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dd/MM/yyyy HH:mm:ss")
+                    val pattern = DateFormat.getBestDateTimePattern(locale, "dd/MM/yyyy HH:mm:ss")
                     val date = DateTimeFormatter.ofPattern(pattern).format(unFormattedDate)
+
                     val decodedFilename = if (showNotesNames.value) {
                         produceState(initialValue = "", key1 = file.nameWithoutExtension) {
                             value = try {

@@ -93,7 +93,11 @@ private fun Content(
                         clipboard.setClipEntry(ClipEntry(clipData))
                     }
 
-                    Toast.makeText(ctx, res.getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        ctx,
+                        res.getString(R.string.copied_to_clipboard),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             ) {
                 SelectionContainer(

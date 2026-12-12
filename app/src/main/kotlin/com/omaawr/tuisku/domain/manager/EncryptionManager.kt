@@ -64,7 +64,9 @@ class EncryptionManager(
      */
     suspend fun migrateFile(index: Int, file: File) {
         val key = getEncryptionKey()
-        val oldNonce = Base64.decode(settings.ivKey().first()) // somehow i was super dumb at security at first so i thought iv was something to keep hidden when it was actually a nonce..
+        val oldNonce = Base64.decode(
+            settings.ivKey().first()
+        ) // somehow i was super dumb at security at first so i thought iv was something to keep hidden when it was actually a nonce..
 
         val cipher = Cipher.getInstance("ChaCha20").apply {
             init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "ChaCha20"), IvParameterSpec(oldNonce))
@@ -100,10 +102,12 @@ class EncryptionManager(
 
         val ciphered = cipher.doFinal(plain)
 
-        File(filePath).writeBytes(ByteBuffer.allocate(ciphered.size + 12)
-            .put(ciphered)
-            .put(iv)
-            .array())
+        File(filePath).writeBytes(
+            ByteBuffer.allocate(ciphered.size + 12)
+                .put(ciphered)
+                .put(iv)
+                .array()
+        )
     }
 
     /**
@@ -121,10 +125,12 @@ class EncryptionManager(
 
         val ciphered = cipher.doFinal(bytes)
 
-        return Base64.UrlSafe.encode(ByteBuffer.allocate(ciphered.size + 12)
-            .put(ciphered)
-            .put(iv)
-            .array())
+        return Base64.UrlSafe.encode(
+            ByteBuffer.allocate(ciphered.size + 12)
+                .put(ciphered)
+                .put(iv)
+                .array()
+        )
     }
 
     /**

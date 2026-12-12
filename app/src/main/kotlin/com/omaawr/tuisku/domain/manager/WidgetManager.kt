@@ -16,6 +16,7 @@ sealed interface WidgetState {
     data class Loaded(
         val notes: Map<String, String>
     ) : WidgetState
+
     data object Error : WidgetState
 }
 
