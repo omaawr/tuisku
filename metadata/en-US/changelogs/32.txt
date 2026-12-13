@@ -1,0 +1,7 @@
+1.4.3-1 does not add anything new, instead it fixes reproductibility by enforcing the build to always use JDK 21 (instead of sometimes using JDK 25)
+
+changelogs for 1.4.3:
+- fix: last modified time should show locale-formatted time
+- chore: format, optimize imports and adjust soome strings
+- chore: update dependencies (kotlin to 2.5.0, compose to 1.13.1, among others)
+- feat: adjust typography code
