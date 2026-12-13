@@ -45,6 +45,10 @@ android {
     }
 }
 
+kotlin {
+    jvmToolchain(21)
+}
+
 dependencies {
     // Compose
     implementation(libs.androidx.activity.compose)
