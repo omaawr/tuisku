@@ -6,18 +6,14 @@
 
 package com.omaawr.tuisku.components
 
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.omaawr.tuisku.R
 
@@ -34,46 +30,50 @@ fun Note(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     filename: String,
-    date: String
+    date: String,
+    index: Int,
+    count: Int
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .combinedClickable(
-                onClick = {
-                    onClick()
-                },
-                onLongClick = {
-                    onLongClick()
-                }
-            ),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-    ) {
-        Column(Modifier.padding(16.dp)) {
+    val listItemColors = ListItemDefaults.colors(
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    )
+
+    ListItem(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onClick,
+        onLongClick = onLongClick,
+        colors = listItemColors,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        content = {
             if (filename != stringResource(R.string.untitled_note_name)) {
                 Text(
                     text = filename,
                     fontSize = 18.sp
                 )
+            } else {
+                Text(
+                    text = stringResource(R.string.untitled_note_name) + " - " + stringResource(
+                        R.string.note_last_modified_on_date,
+                        date
+                    ),
+                    fontSize = 12.sp
+                )
             }
-
-            Text(
-                text = if (filename == stringResource(R.string.untitled_note_name)) {
-                    stringResource(R.string.untitled_note_name) + " - " + stringResource(
-                        R.string.note_last_modified_on_date,
-                        date
-                    )
-                } else {
-                    stringResource(
-                        R.string.note_last_modified_on_date,
-                        date
-                    )
-                },
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSecondaryContainer
-            )
+        },
+        supportingContent = if (filename != stringResource(R.string.untitled_note_name)) {
+            {
+                Text(
+                    text =
+                        stringResource(
+                            R.string.note_last_modified_on_date,
+                            date
+                        ),
+                    fontSize = 12.sp
+                )
+            }
+        } else {
+            null
         }
-    }
+    )
 }

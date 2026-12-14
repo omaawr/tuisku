@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -356,7 +356,7 @@ private fun Content(
 
     LazyColumn(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         when {
@@ -375,13 +375,13 @@ private fun Content(
             }
 
             else -> {
-                items(
+                itemsIndexed(
                     items = files,
-                    key = { file ->
+                    key = { _, file: File ->
                         val attr = file.toPath().readAttributes("fileKey").toString()
                         attr.substring(attr.indexOf("ino=") + 4, attr.indexOf(")"))
                     }
-                ) { file ->
+                ) { index: Int, file: File ->
                     val timestamp = Instant.ofEpochMilli(file.lastModified())
                     val unFormattedDate = LocalDateTime.ofInstant(timestamp, ZoneId.systemDefault())
                     val pattern = DateFormat.getBestDateTimePattern(locale, "dd/MM/yyyy HH:mm:ss")
@@ -417,7 +417,9 @@ private fun Content(
                             uiState.showBottomSheet = true
                         },
                         filename = decodedFilename.value,
-                        date = date
+                        date = date,
+                        index = index,
+                        count = files.count()
                     )
                 }
             }
