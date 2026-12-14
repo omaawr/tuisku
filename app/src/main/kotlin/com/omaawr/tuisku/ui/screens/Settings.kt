@@ -160,7 +160,7 @@ private fun Content(
     val context = LocalContext.current
     val activity = LocalActivity.current
     val resources = LocalResources.current
-    val count = if (password.value.isNotBlank()) 8 else 7
+    val count = if (password.value.isNotBlank()) 9 else 8
 
     val launcher = rememberAuthenticationLauncher(
         resultCallback = biometricCallback(
@@ -264,7 +264,7 @@ private fun Content(
                         },
                     )
                 },
-                index = 1,
+                index = 2,
                 count = count
             )
         }
@@ -281,7 +281,7 @@ private fun Content(
                         },
                     )
                 },
-                index = 2,
+                index = 3,
                 count = count
             )
         }
@@ -309,7 +309,7 @@ private fun Content(
                     )
                 },
                 enabled = checkBiometrics(context),
-                index = 3,
+                index = 4,
                 count = count
             )
         }
@@ -328,7 +328,7 @@ private fun Content(
                         }
                     }
                 },
-                index = 4,
+                index = 5,
                 count = count
             )
         }
@@ -339,7 +339,7 @@ private fun Content(
                 onClick = {
                     uiState.showChangePasswordDialog = true
                 },
-                index = 5,
+                index = 6,
                 count = count
             )
         }
@@ -351,7 +351,7 @@ private fun Content(
                     onClick = {
                         uiState.showRemovePasswordDialog = true
                     },
-                    index = 6,
+                    index = 7,
                     count = count
                 )
             }
@@ -364,7 +364,7 @@ private fun Content(
                 onClick = {
                     onPort()
                 },
-                index = if (password.value.isNotEmpty()) 7 else 6,
+                index = if (password.value.isNotEmpty()) 8 else 7,
                 count = count,
             )
         }
