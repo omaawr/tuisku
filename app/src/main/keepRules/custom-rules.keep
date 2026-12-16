@@ -1,1 +1,6 @@
 -dontobfuscate
+-keep class kotlinx.coroutines.flow.FlowKt__LimitKt {
+      *** *emitAbort*(...);
+}
+-keep class kotlinx.coroutines.CoroutineExceptionHandler
+-keep class kotlinx.coroutines.internal.MainDispatcherFactory
