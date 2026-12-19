@@ -21,11 +21,11 @@ data class Settings(
     val viKey: String = "", // somehow i misspelled this while i was sleepy, this isn't used anymore
     val password: String = "",
     val useSystemFont: Boolean = false,
-    val disableScreenshots: Boolean = false,
+    val disableScreenshots: Boolean = true,
     val firstLaunch: Boolean = true,
     val showNotesNames: Boolean = true,
     val useBiometrics: Boolean = false,
-    val useAutoSave: Boolean = false,
+    val useAutoSave: Boolean = true,
     val noteToUseOnWidget: List<String> = emptyList()
 )
 
