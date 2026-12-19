@@ -59,7 +59,8 @@ fun Note(
                         R.string.note_last_modified_on_date,
                         date
                     ),
-                    fontSize = 12.sp
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
         },
