@@ -66,7 +66,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     // Datastore
-    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.datastore)
     implementation(libs.androidx.datastore.tink)
 
@@ -82,5 +81,4 @@ dependencies {
     // Glance
     implementation(libs.androidx.glance)
     implementation(libs.androidx.glance.appwidget)
-    implementation(libs.androidx.glance.material3)
 }

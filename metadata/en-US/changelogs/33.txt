@@ -5,6 +5,7 @@
 the apk size to 10mb but since the font size is reduced it'll be around 6-7mb
 - feat: set defaultValue for disabled screenshots and auto save to true
 - chore: update dependencies and target SDK to 37.2
+- chore: remove unused dependencies
 
 changelogs for the previous release, 1.4.3-1:
 - fix: f-droid reproducibility by specifying jvmToolchain to be 21 to always use JDK 21
