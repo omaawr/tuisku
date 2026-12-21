@@ -9,6 +9,12 @@ package com.omaawr.tuisku.domain.repo
 import androidx.datastore.core.DataStore
 import com.omaawr.tuisku.domain.manager.BasePreferenceManager
 
+/**
+ * Tuisku's settings repository, containing preferences to check or modify
+ *
+ * @param settings - Settings class provider
+ * @since 1.3.4 (version that refactored the settings api to a more simpler api)
+ */
 class SettingsRepository(
     settings: DataStore<Settings>
 ) : BasePreferenceManager(settings) {

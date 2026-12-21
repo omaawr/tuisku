@@ -13,6 +13,12 @@ import com.omaawr.tuisku.R
 
 val defaultTypography = Typography()
 
+/**
+ * Provides the font to use for Tuisku
+ *
+ * @param useGoogleFont - Whether to use Google Sans or to use the system's default font
+ * @since 1.0.0
+ */
 fun getTypography(useGoogleFont: Boolean): Typography {
     val font =
         if (useGoogleFont) FontFamily(Font(resId = R.font.google_sans)) else FontFamily.Default

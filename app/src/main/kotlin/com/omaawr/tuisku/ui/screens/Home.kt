@@ -76,7 +76,7 @@ import kotlin.io.path.readAttributes
 /**
  * Home page, usually containing the notes to navigate to
  *
- * @param modifier - Modifier for the hoem page (usually unused by default)
+ * @param modifier - Modifier for the home page (usually unused by default)
  * @param onTextEditor - Upon navigation to the text editor page.. usually having bytes and the file path passed, of course
  * @param onSettings - Upon navigation to settings
  */
