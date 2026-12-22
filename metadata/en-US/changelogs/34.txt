@@ -1,0 +1,11 @@
+- fix: f-droid reproducibility (hopefully) by downgrading android gradle plugin to 9.5.2
+
+changelogs from 1.4.4:
+- feat: use a 300kb version of google sans to reduce apk size
+- fix: use proper ListItem colors on notes
+- fix: f-droid reproducibility by overriding the r8 version to one that doesn't break it (it didn't really do that earlier)
+- feat: disable r8 obfuscation (builds aren't obfuscated anymore) to make reproducibility issues easier to point out, this would increase
+the apk size to 10mb but since the font size is reduced it'll be around 6-7mb
+- feat: set defaultValue for disabled screenshots and auto save to true
+- chore: update dependencies and target SDK to 37.2
+- chore: remove unused dependencies
