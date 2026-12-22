@@ -16,8 +16,8 @@ android {
         applicationId = "com.omaawr.tuisku"
         minSdk = 28
         targetSdk = 37
-        versionCode = 33
-        versionName = "1.4.4"
+        versionCode = 34
+        versionName = "1.4.4-1"
     }
 
     buildFeatures {
